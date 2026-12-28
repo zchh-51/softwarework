@@ -1,0 +1,9 @@
+.git
+**/.venv
+**/venv
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+.qinghe-data
+qinghe-phase1/output
+qinghe-phase1/results
