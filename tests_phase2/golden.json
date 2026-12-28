@@ -1,0 +1,6 @@
+{
+  "event1": {"DC": 0.99966, "RMSE_m3s": 1.39, "steps": 40},
+  "event2": {"DC": 0.99831, "RMSE_m3s": 9.39, "steps": 40},
+  "event3": {"DC": 0.99962, "RMSE_m3s": 3.57, "steps": 40},
+  "event4": {"DC": 0.99891, "RMSE_m3s": 3.76, "steps": 40}
+}
