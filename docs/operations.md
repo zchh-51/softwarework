@@ -11,7 +11,7 @@ docker compose up --build -d --wait
 docker compose ps
 ```
 
-用 [健康接口](http://127.0.0.1:8000/health) 检查 SQLite 就绪。接口操作页在 `/docs`，过程线可单独打开 `/forecasts/{id}/chart.svg`。端口可通过环境变量 `QINGHE_PORT` 配置，默认 8000，仅绑定同机回环地址。
+打开 [预报工作台](http://127.0.0.1:8000/) 开始操作，用 [健康接口](http://127.0.0.1:8000/health) 检查 SQLite 就绪。Swagger 位于 `/docs`，过程线也可单独打开 `/forecasts/{id}/chart.svg`。端口可通过环境变量 `QINGHE_PORT` 配置，默认 8000，仅绑定同机回环地址。
 
 ## 日志、重启和持久化
 
