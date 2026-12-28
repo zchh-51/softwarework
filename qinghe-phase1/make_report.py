@@ -179,8 +179,8 @@ def legend(pdf, y, initial=True):
 
 def methods(report, rows, test, members):
     report.start("青河流域洪水预报系统", "任务一  /  三水源新安江模型与独立洪水检验")
-    report.paragraph("小组成员  " + (escape(members) if members else "___________________________________________"),
-                     11, 17, after=19)
+    if members:
+        report.paragraph("小组成员  " + escape(members), 11, 17, after=19)
     report.heading("验收结果")
     report.paragraph(
         f"保留检验场 event4 的 DC 为 {number(test, 'DC', 5)}，达到作业要求的 0.85。"
