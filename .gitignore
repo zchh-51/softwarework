@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+qinghe-phase1/results/
+qinghe-phase1/output/pdf/
