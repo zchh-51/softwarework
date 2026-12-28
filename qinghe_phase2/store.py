@@ -297,6 +297,16 @@ class Store:
         with self.connection() as db:
             return dict(require(db, "schedules", identity))
 
+    def list_schedules(self, limit):
+        with self.connection() as db:
+            rows = db.execute(
+                """SELECT schedules.*, imports.event_id, schemes.name AS scheme_name,
+                          schemes.version AS scheme_version
+                   FROM schedules JOIN imports ON imports.id=schedules.import_id
+                   JOIN schemes ON schemes.id=schedules.scheme_id
+                   ORDER BY schedules.id DESC LIMIT ?""", (limit,))
+            return [dict(row) for row in rows]
+
     def list_audit(self, entity=None, identity=None, limit=100):
         clauses, parameters = [], []
         for field, value in (("entity", entity), ("entity_id", identity)):

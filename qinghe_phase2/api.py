@@ -10,7 +10,8 @@ from threading import Event, Thread
 from typing import Annotated
 
 from fastapi import FastAPI, Query, Request, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from .domain import PROJECT, Problem, chart_svg
@@ -78,6 +79,12 @@ def make_app(db_path=None, *, enable_scheduler=True):
                 worker.join(timeout=11)
 
     app = FastAPI(title="青河流域洪水预报系统", version="2.0.0", lifespan=lifespan)
+    web = Path(__file__).with_name("web")
+    app.mount("/workbench", StaticFiles(directory=web), name="workbench")
+
+    @app.get("/", include_in_schema=False)
+    def workbench():
+        return FileResponse(web / "index.html", headers={"Cache-Control": "no-cache"})
 
     @app.exception_handler(Problem)
     async def problem_handler(_request: Request, error: Problem):
@@ -124,6 +131,10 @@ def make_app(db_path=None, *, enable_scheduler=True):
     @app.get("/schedules/{schedule_id}", tags=["M2 预报"])
     def get_schedule(schedule_id: int) -> dict:
         return store.get_schedule(schedule_id)
+
+    @app.get("/schedules", tags=["M2 预报"])
+    def list_schedules(limit: Limit = 50) -> list[dict]:
+        return store.list_schedules(limit)
 
     @app.get("/forecasts", tags=["M3 结果管理"])
     def forecasts(event_id: str | None = None, limit: Limit = 50) -> list[dict]:
