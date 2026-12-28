@@ -37,6 +37,14 @@ class ApiTests(unittest.TestCase):
     def start(self, batch, scheme_id=None, status=201):
         return self.send("POST", "/forecasts", {"import_id": batch["id"], "scheme_id": scheme_id}, status)
 
+    def test_workbench_and_assets_are_served(self):
+        page = self.client.get("/")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("起报工作台", page.text)
+        self.assertIn("历史与回放", page.text)
+        for path in ["/workbench/app.js", "/workbench/style.css", "/docs"]:
+            self.assertEqual(self.client.get(path).status_code, 200)
+
     def test_four_golden_events_and_publication(self):
         batches = self.demo()
         self.assertEqual(len(batches), 4)
@@ -112,6 +120,10 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(run["scheme_id"], active)
         self.assertEqual(run["mode"], "scheduled")
         self.assertEqual(len(self.send("GET", "/forecasts")), 1)
+        schedules = self.send("GET", "/schedules")
+        self.assertEqual(schedules[0]["status"], "completed")
+        self.assertEqual(schedules[0]["event_id"], "event4")
+        self.assertEqual(schedules[0]["scheme_id"], active)
 
     def test_bad_scheme_and_naive_schedule_are_rejected(self):
         batch = self.demo()["event4"]

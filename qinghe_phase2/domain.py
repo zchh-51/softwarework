@@ -168,13 +168,14 @@ def chart_svg(event_id, series, overlay):
     def y(value):
         return bottom - (bottom - top) * value / ceiling
 
-    def curve(values, color):
+    def curve(values, color, dashed=False):
         path, previous = [], False
         for i, value in enumerate(values):
             if value is not None:
                 path.append(f"{'L' if previous else 'M'}{x(i):.1f},{y(value):.1f}")
             previous = value is not None
-        return f'<path fill="none" stroke="{color}" stroke-width="2.3" d="{" ".join(path)}"/>'
+        style = ' stroke-dasharray="6 4"' if dashed else ""
+        return f'<path fill="none" stroke="{color}" stroke-width="2.3"{style} d="{" ".join(path)}"/>'
 
     items = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">',
              '<rect width="100%" height="100%" fill="white"/>',
@@ -186,8 +187,9 @@ def chart_svg(event_id, series, overlay):
         items.extend((f'<line x1="{left}" x2="{right}" y1="{yy}" y2="{yy}" stroke="#d7e4e7"/>',
                       f'<text x="{left-8}" y="{yy+4}" text-anchor="end">{value:.1f}</text>'))
     for i in sorted({0, len(series)//3, 2*len(series)//3, len(series)-1}):
-        items.append(f'<text x="{x(i):.1f}" y="321" text-anchor="middle">{escape(series[i]["time"][5:])}</text>')
+        anchor = "start" if i == 0 else "end" if i == len(series)-1 else "middle"
+        items.append(f'<text x="{x(i):.1f}" y="321" text-anchor="{anchor}">{escape(series[i]["time"][5:])}</text>')
     items.extend((curve(simulated, "#156ba0"), '<text x="73" y="346" fill="#156ba0">模拟流量</text>'))
     if overlay:
-        items.extend((curve(observed, "#9a4a19"), '<text x="173" y="346" fill="#9a4a19">实测流量</text>'))
+        items.extend((curve(observed, "#9a4a19", dashed=True), '<text x="173" y="346" fill="#9a4a19">实测流量</text>'))
     return "".join([*items, "</g></svg>"])
