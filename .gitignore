@@ -7,3 +7,8 @@ venv/
 qinghe-phase1/results/
 qinghe-phase1/output/pdf/
 /.qinghe-data/
+/.env
+/.env.*
+!/.env.example
+/compose.override.yaml
+/compose.override.yml

@@ -7,3 +7,8 @@
 .qinghe-data
 qinghe-phase1/output
 qinghe-phase1/results
+.env
+.env.*
+!.env.example
+compose.override.yaml
+compose.override.yml
